@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>シミ抜き済証（A4・10枚）</title>
+<style>
+@font-face{font-family:"Shippori";src:url("ShipporiMincho-SemiBold.ttf");font-weight:600}
+@font-face{font-family:"ZenKaku";src:url("ZenKakuGothicNew-Medium.ttf");font-weight:500}
+@font-face{font-family:"ZenKaku";src:url("ZenKakuGothicNew-Bold.ttf");font-weight:700}
+@page{size:A4 landscape;margin:0}
+:root{--ink:#1d2b3a;--blue:#0a6fb5;--blue-soft:#eaf3fa;--line:#9fb6c8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:297mm;height:210mm;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"ZenKaku","IPAGothic",sans-serif;font-weight:500;color:var(--ink)}
+.sheet{width:297mm;height:210mm;padding:8mm;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,97mm);overflow:hidden}
+/* 裁断線（点線）*/
+.tag{position:relative;padding:2.5mm;min-height:0;overflow:hidden;border:.25mm dashed #b5b5b5;margin:0 -.125mm -.125mm 0}
+.card{height:100%;border:.35mm solid var(--blue);border-radius:2.5mm;overflow:hidden;display:flex;flex-direction:column}
+.shop{background:var(--blue);color:#fff;font-size:2.6mm;letter-spacing:.25em;text-align:center;padding:1.3mm 0 1.2mm;font-weight:700}
+.body{flex:1;min-height:0;padding:2.6mm 3mm 2.4mm;display:flex;flex-direction:column}
+h1{font-family:"Shippori","IPAGothic",serif;font-weight:600;font-size:5.2mm;letter-spacing:.14em;text-align:center;line-height:1.2}
+.rule{height:.9mm;border-top:.25mm solid var(--blue);border-bottom:.25mm solid var(--blue);margin:1.5mm 0 2.2mm}
+.price-label{font-size:2.4mm;color:var(--blue);font-weight:700;letter-spacing:.2em;margin-bottom:.8mm}
+.price{height:9mm;border:.3mm solid var(--blue);border-radius:1.5mm;background:#fff;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 3mm 1.6mm;font-size:3.8mm;font-weight:700;color:var(--blue)}
+ul{list-style:none;margin-top:2.6mm;display:flex;flex-direction:column;gap:1.7mm}
+li{display:flex;gap:1.8mm;font-size:2.7mm;line-height:1.45}
+li i{flex:0 0 3.2mm;height:3.2mm;margin-top:.55mm;border:.3mm solid var(--blue);border-radius:.6mm;background:#fff}
+.note{margin-top:auto;background:var(--blue-soft);border-radius:1.5mm;padding:1.6mm 2mm;font-size:2.6mm;line-height:1.55;text-align:center;font-weight:700}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+<script>
+const t=`<div class="tag"><div class="card">
+<div class="shop">ファミリークリーニング</div>
+<div class="body">
+<h1>シミ抜き済証</h1><div class="rule"></div>
+<div class="price-label">シミ抜き料金</div>
+<div class="price">円</div>
+<ul>
+<li><i></i><span>ご要望のシミを綺麗に落として頂きました</span></li>
+<li><i></i><span>取れているところと、残ったところがあります</span></li>
+<li><i></i><span>かなり薄くなりましたが、少し残っています</span></li>
+<li><i></i><span>最善の処理をしましたが、これ以上の処理は生地を傷めます</span></li>
+</ul>
+<div class="note">染みがついたら<br>早めにお持ちください。</div>
+</div></div></div>`;
+document.getElementById("sheet").innerHTML=t.repeat(10);
+</script>
+</body>
+</html>
