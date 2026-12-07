@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>シミ抜き済証（A4・10枚）</title>
+<title>シミ抜き済証（A4・10枚/15枚）</title>
 <style>
 @font-face{font-family:"Shippori";src:url("ShipporiMincho-SemiBold.ttf");font-weight:600}
 @font-face{font-family:"ZenKaku";src:url("ZenKakuGothicNew-Medium.ttf");font-weight:500}
@@ -24,8 +24,25 @@ h1{font-family:"Shippori","IPAGothic",serif;font-weight:600;font-size:5.2mm;lett
 .price{height:9mm;border:.3mm solid var(--blue);border-radius:1.5mm;background:#fff;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 3mm 1.6mm;font-size:3.8mm;font-weight:700;color:var(--blue)}
 ul{list-style:none;margin-top:2.6mm;display:flex;flex-direction:column;gap:1.7mm}
 li{display:flex;gap:1.8mm;font-size:2.7mm;line-height:1.45}
+li span{text-wrap:balance;word-break:auto-phrase}
 li i{flex:0 0 3.2mm;height:3.2mm;margin-top:.55mm;border:.3mm solid var(--blue);border-radius:.6mm;background:#fff}
 .note{margin-top:auto;background:var(--blue-soft);border-radius:1.5mm;padding:1.6mm 2mm;font-size:2.6mm;line-height:1.55;text-align:center;font-weight:700}
+
+/* ===== 15枚版（A4横 5列×3段）===== */
+body.n15 .sheet{padding:6mm;grid-template-rows:repeat(3,66mm)}
+body.n15 .tag{padding:1.8mm}
+body.n15 .shop{font-size:2.2mm;padding:.9mm 0}
+body.n15 .body{padding:1.8mm 2.3mm 1.8mm}
+body.n15 h1{font-size:4.3mm}
+body.n15 .rule{margin:.9mm 0 1.4mm}
+body.n15 .price-label{display:none}
+body.n15 .price{height:7mm;padding:0 2.4mm 1.1mm;font-size:3.2mm;position:relative}
+body.n15 .price::before{content:"シミ抜き料金";position:absolute;left:2mm;top:1mm;font-size:1.9mm;letter-spacing:.15em}
+body.n15 ul{margin-top:1.5mm;gap:.9mm;margin-bottom:1.2mm}
+body.n15 li{font-size:2.35mm;gap:1.3mm;line-height:1.38}
+body.n15 li i{flex-basis:2.6mm;height:2.6mm;margin-top:.4mm}
+body.n15 .note{font-size:2.3mm;padding:1mm 1mm;white-space:nowrap}
+body.n15 .note br{display:none}
 </style>
 </head>
 <body>
@@ -45,7 +62,9 @@ const t=`<div class="tag"><div class="card">
 </ul>
 <div class="note">染みがついたら<br>早めにお持ちください。</div>
 </div></div></div>`;
-document.getElementById("sheet").innerHTML=t.repeat(10);
+const n=new URLSearchParams(location.search).get("n")==="15"?15:10;
+if(n===15){document.body.classList.add("n15");document.getElementById("sheet").style.gridTemplateRows="repeat(3,66mm)";document.getElementById("sheet").style.gridTemplateColumns="repeat(5,1fr)"}
+document.getElementById("sheet").innerHTML=t.repeat(n);
 </script>
 </body>
 </html>
